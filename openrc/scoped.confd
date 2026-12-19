@@ -1,0 +1,6 @@
+# Extra arguments for scoped.
+#   --group NAME     only members of NAME (and root) may create scopes
+#   --max-scopes N   live scopes per user (default 256)
+#   --root DIR       where scopes live (default /sys/fs/cgroup/scoped.slice)
+#   --socket PATH    (default /run/scoped.sock)
+SCOPED_ARGS=""

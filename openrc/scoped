@@ -1,0 +1,22 @@
+#!/sbin/openrc-run
+# scoped: transient resource-limited cgroups for users (systemd-run --scope for OpenRC)
+
+description="Transient cgroup scopes for unprivileged users"
+supervisor=supervise-daemon
+
+command="/usr/local/sbin/scoped"
+command_args="${SCOPED_ARGS}"
+output_log="/var/log/scoped.log"
+error_log="/var/log/scoped.log"
+
+depend() {
+	need localmount
+	after cgroups
+}
+
+start_pre() {
+	if [ "$(stat -fc %T /sys/fs/cgroup 2>/dev/null)" != "cgroup2fs" ]; then
+		eerror "scoped needs the unified cgroup v2 hierarchy (rc_cgroup_mode=\"unified\" in /etc/rc.conf)"
+		return 1
+	fi
+}

@@ -1,0 +1,23 @@
+[package]
+name = "scope-run"
+version = "0.1.0"
+edition = "2021"
+description = "systemd-run --scope for OpenRC: transient, resource-limited cgroups for unprivileged users"
+license = "MIT"
+
+[dependencies]
+libc = "0.2"
+
+[[bin]]
+name = "scoped"
+path = "src/bin/scoped.rs"
+
+[[bin]]
+name = "scope-run"
+path = "src/bin/scope-run.rs"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
+panic = "abort"
